@@ -1,0 +1,21 @@
+{
+  "name": "pocketwise-expense-tracker",
+  "version": "2.0.0",
+  "description": "A responsive full-stack expense tracker built with HTML, CSS, JavaScript, Node.js, Express, and MySQL.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "setup": "node scripts/setup.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.12.0"
+  }
+}

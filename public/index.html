@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e28">
+  <title>Pocketwise | Expense Tracker</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main id="auth" class="auth" hidden>
+    <section class="auth-intro">
+      <div class="brand"><span class="mark">P</span> Pocketwise</div>
+      <div><h1>Know where your money goes.</h1><p>Track income and expenses, and see your spending by category.</p></div>
+      <div class="auth-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+    <section class="auth-content">
+      <div class="auth-box">
+        <h2 id="auth-title">Sign in</h2>
+        <form id="auth-form" method="post">
+          <label id="name-field" hidden>Name<input name="name" autocomplete="name" minlength="2" maxlength="80"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" maxlength="190" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+          <p id="auth-error" class="error" role="alert"></p>
+          <button class="primary" id="auth-submit" disabled>Sign in</button>
+        </form>
+        <button type="button" class="link-button" id="auth-retry" hidden>Retry connection</button>
+        <button type="button" class="link-button" id="auth-toggle">Create an account</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="dashboard" class="layout" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="mark">P</span> Pocketwise</a>
+      <nav aria-label="Dashboard">
+        <a href="#overview" class="active"><span aria-hidden="true">◫</span> Overview</a>
+        <a href="#activity"><span aria-hidden="true">≡</span> Transactions</a>
+      </nav>
+      <div class="account"><span class="avatar" id="avatar">P</span><div><strong id="account-name">Prem</strong><small id="account-mode">Personal account</small></div><button type="button" id="logout" title="Sign out" aria-label="Sign out">↪</button></div>
+    </aside>
+    <main class="content" id="overview">
+      <header class="top">
+        <div><h1>Overview</h1><p id="period-label">Your monthly snapshot</p></div>
+        <div class="toolbar">
+          <label class="sr-only" for="month">Reporting month</label><input id="month" type="month">
+          <button class="primary" id="add" type="button">＋ <span>Add transaction</span></button>
+        </div>
+      </header>
+      <section class="summary" aria-label="Monthly totals">
+        <article class="stat balance"><div class="stat-label"><span>Monthly balance</span><b aria-hidden="true">◈</b></div><strong id="balance">₹0.00</strong><small>Income minus expenses</small></article>
+        <article class="stat"><div class="stat-label"><span>Income</span><b class="up" aria-hidden="true">↙</b></div><strong id="income">₹0.00</strong><small>Money received</small></article>
+        <article class="stat"><div class="stat-label"><span>Expenses</span><b class="down" aria-hidden="true">↗</b></div><strong id="expenses">₹0.00</strong><small>Money spent</small></article>
+      </section>
+      <p id="feedback" class="feedback" role="status"></p>
+      <div class="workspace">
+        <section class="panel" id="activity">
+          <div class="panel-head"><div><h2>Transactions</h2><p id="activity-count"></p></div><label class="sr-only" for="filter">Transaction type</label><select id="filter"><option value="all">All types</option><option value="expense">Expenses</option><option value="income">Income</option></select></div>
+          <div id="list" class="transaction-list"></div>
+        </section>
+        <section class="panel spending">
+          <div class="panel-head"><div><h2>Spending by category</h2><p>Share of monthly expenses</p></div></div>
+          <div id="spending-content"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="transaction-form">
+      <div class="panel-head"><h2 id="editor-title">Add transaction</h2><button id="close-editor" type="button" class="icon" aria-label="Close">×</button></div>
+      <div class="pair">
+        <label>Type<select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+        <label>Category<select name="category" required></select></label>
+      </div>
+      <label>Description<input name="description" required maxlength="160" placeholder="e.g. Lunch"></label>
+      <div class="pair">
+        <label>Amount (₹)<input name="amount" type="number" required min="0.01" max="9999999999.99" step="0.01"></label>
+        <label>Date<input name="date" type="date" required min="1000-01-01" max="9999-12-31"></label>
+      </div>
+      <p id="editor-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button id="cancel-editor" type="button" class="secondary">Cancel</button><button class="primary" id="save" type="submit">Save transaction</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
